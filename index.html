@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2-Day Live AI Business Masterclass | CashmyAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080b18;
+    --bg-alt: #10162a;
+    --card: #151d35;
+    --card-2: #1d2645;
+    --border: #29324d;
+    --border-soft: #1d253d;
+    --muted: #a7b0c5;
+    --white: #ffffff;
+    --purple: #8b5cf6;
+    --cyan: #00d4ff;
+    --orange: #ff8a34;
+    --ink: #080b18;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .display { font-family: 'Space Grotesk', 'Inter', sans-serif; font-weight: 700; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; width: 100%; }
+  section { position: relative; overflow: hidden; padding: 80px 40px; border-top: 1px solid var(--border-soft); }
+  .section-head { max-width: 672px; margin: 0 auto 48px; text-align: center; }
+  .section-head h2 { font-size: 36px; letter-spacing: -0.5px; line-height: 1.15; margin-bottom: 16px; }
+  .section-head p { color: var(--muted); font-size: 18px; }
+  .muted { color: var(--muted); }
+  .grad-text {
+    background: linear-gradient(90deg, var(--purple), var(--cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .glow {
+    position: absolute; border-radius: 9999px; filter: blur(64px); pointer-events: none;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--orange); color: var(--ink);
+    font-family: 'Inter', sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.25px;
+    padding: 16px 24px; border-radius: 12px; border: none; cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 30px -10px rgba(255,138,52,.6); }
+  .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-ghost {
+    background: var(--card); color: var(--white); border: 1px solid var(--border);
+    padding: 17px 25px;
+  }
+  .btn-ghost:hover { box-shadow: none; border-color: var(--purple); }
+  .btn-arrow { width: 18px; height: 18px; }
+
+  /* Hero */
+  .hero { padding: 48px 40px 80px; background:
+    linear-gradient(90deg, rgba(41,50,77,.25) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(180deg, rgba(41,50,77,.25) 1px, transparent 1px) 0 0 / 48px 48px,
+    var(--bg); }
+  .hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 48px; align-items: center; }
+  .hero-left { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; }
+  .hero-right { grid-column: 7 / span 6; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+    background: var(--card); border: 1px solid rgba(139,92,246,.4);
+    padding: 5px 17px; border-radius: 9999px;
+    color: var(--cyan); font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase;
+  }
+  .badge .dot { width: 8px; height: 8px; border-radius: 9999px; background: var(--cyan); }
+  .hero h1 { font-size: 56px; line-height: 1.1; letter-spacing: -1.5px; }
+  .hero-sub { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; }
+  .hero-desc { color: var(--muted); font-size: 18px; line-height: 28px; max-width: 738px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; padding-top: 4px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-weight: 600; font-size: 13px; letter-spacing: .5px; }
+  .hero-meta .cy { color: var(--cyan); }
+
+  .visual-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 9px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,.25);
+  }
+  .visual-card.purple { border-color: rgba(139,92,246,.4); }
+  .visual-card.cyan { border-color: rgba(0,212,255,.4); }
+  .visual-img {
+    aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; position: relative;
+    background: radial-gradient(circle at 30% 20%, rgba(139,92,246,.45), transparent 55%),
+                radial-gradient(circle at 80% 80%, rgba(0,212,255,.35), transparent 55%),
+                linear-gradient(135deg, #1b1550, #0b1430);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .visual-img .label {
+    color: rgba(255,255,255,.75); font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+    text-align: center; padding: 16px; font-size: 14px;
+  }
+  .status-row { display: flex; gap: 8px; margin-top: 8px; }
+  .status-chip {
+    flex: 1; display: flex; align-items: center; gap: 6px; padding: 9px 10px;
+    background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px;
+    font-size: 12px; font-weight: 600;
+  }
+  .status-chip i { width: 8px; height: 8px; border-radius: 9999px; background: var(--cyan); }
+
+  /* Trust */
+  .trust { background: var(--bg-alt); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 25px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .stat-icon {
+    width: 40px; height: 40px; border-radius: 12px; background: #23005c; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; color: #c4a3ff; font-size: 18px;
+  }
+  .stat-num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 44px; letter-spacing: -1px; line-height: 1.1; }
+  .stat-label { color: var(--muted); font-size: 16px; }
+  .fine { text-align: center; color: var(--muted); font-size: 14px; margin-top: 40px; }
+
+  /* Learn cards */
+  .learn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 25px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .card-head { display: flex; align-items: center; gap: 16px; }
+  .card-icon {
+    width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; background: #23005c; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; color: #c4a3ff; font-size: 20px;
+  }
+  .card h3 { font-size: 18px; line-height: 1.3; }
+  .card p { color: var(--muted); font-size: 16px; line-height: 24px; }
+
+  /* Day sections */
+  .day-head { max-width: 768px; margin-bottom: 48px; display: flex; flex-direction: column; gap: 8px; }
+  .day-title { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .day-num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 44px; letter-spacing: -1px; line-height: 1.1; }
+  .pill {
+    background: var(--card); border: 1px solid rgba(139,92,246,.4); border-radius: 9999px;
+    padding: 5px 17px; font-size: 12px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase;
+  }
+  .pill.cyan { color: var(--orange); border-color: rgba(0,212,255,.4); }
+  .day-head h2 { font-size: 36px; letter-spacing: -0.5px; line-height: 1.15; }
+  .day-head .sub { color: var(--cyan); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; line-height: 1.3; }
+  .day-head .desc { color: var(--muted); font-size: 18px; line-height: 28px; }
+
+  .day-layout { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 32px; align-items: start; }
+  .modules { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 16px; }
+  .visual-col { grid-column: 8 / span 5; position: sticky; top: 24px; }
+  .module {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 25px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .module .num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.3; min-width: 32px; }
+  .module h3 { font-size: 18px; line-height: 1.3; margin-bottom: 4px; }
+  .module p { color: var(--muted); font-size: 16px; line-height: 24px; }
+  .day-cta {
+    margin-top: 48px; background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+    padding: 33px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  }
+  .day-cta strong { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600; }
+
+  .day1 { background: var(--bg-alt); border-top: 1px solid var(--border-soft); }
+  .day1 .glow { background: rgba(139,92,246,.1); width: 320px; height: 320px; left: 0; top: 0; }
+  .day2 { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 50%, var(--bg) 100%); }
+  .day2 .glow { background: rgba(0,212,255,.1); width: 384px; height: 384px; right: 0; bottom: 0; }
+
+  /* Pricing */
+  .pricing { background: var(--bg); }
+  .pricing .glow { background: rgba(139,92,246,.15); width: 560px; height: 560px; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+  .price-wrap { display: flex; flex-direction: column; align-items: center; gap: 48px; position: relative; }
+  .price-head { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 672px; text-align: center; }
+  .price-head h2 { font-size: 36px; letter-spacing: -0.5px; line-height: 1.15; }
+  .price-card {
+    background: var(--card); border: 2px solid var(--purple); border-radius: 24px; padding: 50px;
+    max-width: 576px; width: 100%; display: flex; flex-direction: column; gap: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,.25);
+  }
+  .price-card .ph { text-align: center; display: flex; flex-direction: column; gap: 8px; }
+  .price-card .ph .tag { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px; text-transform: uppercase; letter-spacing: .55px; }
+  .price-card .amt { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; letter-spacing: -1.5px; padding: 8px 0; }
+  .price-card .ph .muted { font-size: 16px; }
+  .price-list { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 25px 0; display: flex; flex-direction: column; gap: 16px; list-style: none; }
+  .price-list li { display: flex; align-items: center; gap: 16px; font-size: 16px; }
+  .price-list li::before { content: "✓"; color: var(--orange); font-weight: 700; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; background: rgba(255,138,52,.12); flex-shrink: 0; }
+  .price-card .btn { width: 100%; }
+  .price-card .small { text-align: center; color: var(--muted); font-size: 14px; }
+
+  /* Form */
+  .register { background: var(--bg-alt); border-top: 1px solid var(--border-soft); }
+  .form-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 49px;
+    max-width: 576px; width: 100%; margin: 0 auto;
+  }
+  form { display: flex; flex-direction: column; gap: 24px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-weight: 600; font-size: 13px; letter-spacing: .5px; }
+  .input-wrap { position: relative; }
+  .input-wrap .ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .field input {
+    width: 100%; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px;
+    padding: 11px 17px; color: var(--white); font: inherit; font-size: 16px; outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .field .input-wrap input { padding-left: 41px; }
+  .field input::placeholder { color: var(--muted); opacity: .7; }
+  .field input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(139,92,246,.2); }
+  .form-note { display: flex; align-items: center; justify-content: center; gap: 4px; color: var(--muted); font-size: 14px; text-align: center; }
+  .status { text-align: center; font-size: 15px; font-weight: 600; min-height: 22px; }
+  .status.ok { color: #6ee7b7; }
+  .status.err { color: #fca5a5; }
+
+  /* Testimonials */
+  .stars { color: var(--orange); letter-spacing: 3px; font-size: 16px; }
+  .quote { font-style: italic; color: var(--muted); font-size: 16px; line-height: 24px; flex: 1; }
+  .author { display: flex; align-items: center; gap: 16px; padding-top: 17px; border-top: 1px solid var(--border-soft); }
+  .avatar { width: 44px; height: 44px; border-radius: 9999px; background: var(--card-2); border: 1px solid var(--border); flex-shrink: 0; }
+  .author .name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; }
+  .author .role { color: var(--muted); font-size: 14px; }
+  .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 25px; display: flex; flex-direction: column; gap: 24px; }
+
+  /* FAQ */
+  .faq { max-width: 768px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  details { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  summary {
+    list-style: none; cursor: pointer; padding: 24px; display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary .chev { transition: transform .2s ease; color: var(--muted); font-size: 20px; }
+  details[open] summary .chev { transform: rotate(180deg); }
+  details .answer { padding: 5px 24px 24px; color: var(--muted); border-top: 1px solid var(--border-soft); padding-top: 16px; }
+
+  /* Final CTA */
+  .final { background: var(--bg); }
+  .final .glow.a { background: rgba(139,92,246,.15); width: 384px; height: 384px; left: 10%; top: -80px; }
+  .final .glow.b { background: rgba(0,212,255,.15); width: 384px; height: 384px; right: 10%; bottom: -80px; }
+  .final-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap: 32px; align-items: center; position: relative; }
+  .final-left { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 24px; }
+  .final-left h2 { font-size: 44px; letter-spacing: -1px; line-height: 1.15; }
+  .final-left .desc { color: var(--muted); font-size: 18px; line-height: 28px; max-width: 738px; }
+  .final-left .lead { color: var(--cyan); font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px; }
+  .price-strip {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 17px 25px;
+    display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap; align-self: flex-start;
+  }
+  .price-strip .sep { color: var(--border); }
+  .price-strip .k { color: var(--muted); font-weight: 600; font-size: 13px; letter-spacing: .65px; text-transform: uppercase; }
+  .price-strip .v { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; }
+  .final-right { grid-column: 8 / span 5; }
+  .final-right .visual-img { aspect-ratio: 1 / 1; }
+
+  footer { background: var(--bg); border-top: 1px solid var(--border-soft); padding: 32px 40px; text-align: center; color: var(--muted); font-size: 14px; }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .hero h1 { font-size: 46px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .learn-grid { grid-template-columns: repeat(2, 1fr); }
+    .reviews { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    section, .hero { padding-left: 20px; padding-right: 20px; }
+    .hero-left, .hero-right, .modules, .visual-col, .final-left, .final-right { grid-column: 1 / -1; }
+    .hero-grid, .day-layout, .final-grid { gap: 32px; }
+    .visual-col { position: static; }
+    .section-head h2, .day-head h2, .price-head h2 { font-size: 30px; }
+    .final-left h2 { font-size: 34px; }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 38px; letter-spacing: -1px; }
+    .hero-desc, .day-head .desc, .final-left .desc { font-size: 16px; }
+    .stats, .learn-grid { grid-template-columns: 1fr; }
+    .day-cta { padding: 24px; }
+    .form-card, .price-card { padding: 28px; }
+    .hero-ctas .btn, .day-cta .btn, .final-left .btn { width: 100%; }
+    .stat-num { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="glow" style="background: rgba(139,92,246,.15); width: 384px; height: 384px; left: -96px; top: -96px;"></div>
+  <div class="glow" style="background: rgba(0,212,255,.1); width: 384px; height: 384px; right: -96px; top: 33%;"></div>
+  <div class="container hero-grid" style="position: relative;">
+    <div class="hero-left">
+      <span class="badge"><span class="dot"></span>2-Day Live AI Business Masterclass</span>
+      <h1>Turn AI Into<br>Your <span class="grad-text">Business</span><br><span class="grad-text">Growth</span> Engine!</h1>
+      <p class="hero-sub">Create Content. Capture Leads. Automate Sales. Build a Business That Works Smarter.</p>
+      <p class="hero-desc">Discover how to use powerful AI tools, marketing automation, and high-converting sales funnels to attract customers, generate leads, and grow your business.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="https://rzp.io/rzp/aZ4MXUs" target="_blank" rel="noopener">BOOK YOUR SEAT FOR ₹99 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#day1">EXPLORE THE MASTERCLASS</a>
+      </div>
+      <div class="hero-meta">
+        <span class="cy">2 Days</span><span>|</span><span>Practical Training</span><span>|</span><span>Business Growth Strategies</span>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="visual-card">
+        <div class="visual-img">
+          <div class="label">3D AI Business Dashboard<br><small style="opacity:.6">Marketing automation · Lead generation · Conversion funnels</small></div>
+        </div>
+      </div>
+      <div class="status-row">
+        <div class="status-chip"><i></i>AI Content</div>
+        <div class="status-chip"><i></i>Lead Funnel</div>
+        <div class="status-chip"><i></i>Sales Autopilot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST / STATS ============ -->
+<section class="trust">
+  <div class="container">
+    <div class="section-head">
+      <h2>Learn the Skills. Build the Systems. Create the Results.</h2>
+      <p>AI is changing how businesses attract customers, communicate, and generate revenue. Learn practical strategies to build a smarter business.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-icon">👥</div><div><div class="stat-num">10,000+</div><div class="stat-label">Entrepreneurs &amp; Learners</div></div></div>
+      <div class="stat"><div class="stat-icon">⚡</div><div><div class="stat-num">50+</div><div class="stat-label">AI-Powered Strategies</div></div></div>
+      <div class="stat"><div class="stat-icon">📅</div><div><div class="stat-num">2 Days</div><div class="stat-label">Practical Training</div></div></div>
+      <div class="stat"><div class="stat-icon">🕒</div><div><div class="stat-num">24/7</div><div class="stat-label">Marketing Automation Concepts</div></div></div>
+    </div>
+    <p class="fine">* Editable placeholder metrics — update with your verified program figures before publishing.</p>
+  </div>
+</section>
+
+<!-- ============ WHAT YOU WILL LEARN ============ -->
+<section style="background: var(--bg);">
+  <div class="container">
+    <div class="section-head">
+      <h2>Everything You Need to Grow Your Business with AI</h2>
+      <p>From attracting your first lead to building automated sales systems, discover the strategies that can transform your business.</p>
+    </div>
+    <div class="learn-grid">
+      <article class="card"><div class="card-head"><div class="card-icon">✨</div><h3>Create Scroll-Stopping Content</h3></div><p>Discover how CashmyAI can help you create engaging content that captures attention and attracts your target audience.</p></article>
+      <article class="card"><div class="card-head"><div class="card-icon">🌐</div><h3>Clone Websites &amp; Capture Leads</h3></div><p>Explore website cloning strategies and social media planning systems to build your online presence.</p></article>
+      <article class="card"><div class="card-head"><div class="card-icon">📝</div><h3>AI Blogs &amp; Agency Setup</h3></div><p>Discover AI-powered blog creation and learn the foundations of an AI-powered advertising agency.</p></article>
+      <article class="card"><div class="card-head"><div class="card-icon">💬</div><h3>Automate Lead Conversations</h3></div><p>Use AI-powered conversations to engage prospects and improve customer response times.</p></article>
+      <article class="card"><div class="card-head"><div class="card-icon">🎯</div><h3>Build High-Converting Funnels</h3></div><p>Explore Email, WhatsApp and Chatbot marketing strategies to turn prospects into potential customers.</p></article>
+      <article class="card"><div class="card-head"><div class="card-icon">🔁</div><h3>Automated Follow-Up Systems</h3></div><p>Create automated nurturing systems to maintain customer relationships and follow up seamlessly.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DAY 1 ============ -->
+<section class="day1" id="day1">
+  <div class="glow"></div>
+  <div class="container" style="position: relative;">
+    <div class="day-head">
+      <div class="day-title">
+        <span class="day-num" style="color: var(--purple);">DAY 01</span>
+        <span class="pill">Create &amp; Capture Leads</span>
+      </div>
+      <h2>Attract the Right Audience.<br>Generate More Leads.</h2>
+      <p class="desc">Discover how to turn AI into your content creation and lead generation partner.</p>
+    </div>
+    <div class="day-layout">
+      <div class="modules">
+        <div class="module"><span class="num" style="color: var(--cyan);">01</span><div><h3>Create Scroll-Stopping Content with CashmyAI</h3><p>Learn to create attention-grabbing content that attracts your target audience.</p></div></div>
+        <div class="module"><span class="num" style="color: var(--cyan);">02</span><div><h3>Clone Websites &amp; Capture Leads</h3><p>Explore website cloning strategies and social media planning systems to build your online presence and capture potential customers.</p></div></div>
+        <div class="module"><span class="num" style="color: var(--cyan);">03</span><div><h3>AI-Powered Blog Creation &amp; Ad Agency Setup</h3><p>Discover how to create blogs using AI and understand the foundations of an AI-powered advertising agency.</p></div></div>
+        <div class="module"><span class="num" style="color: var(--cyan);">04</span><div><h3>Automate Lead Conversations</h3><p>Learn how AI-powered conversations can improve customer engagement and response times.</p></div></div>
+        <div class="module"><span class="num" style="color: var(--cyan);">05</span><div><h3>Build High-Converting Marketing Funnels</h3><p>Explore Email, WhatsApp, and Chatbot Marketing to turn interested visitors into potential customers.</p></div></div>
+        <div class="module"><span class="num" style="color: var(--cyan);">06</span><div><h3>Automated Lead Nurturing Systems</h3><p>Understand how to create follow-up systems that keep your business connected with potential customers.</p></div></div>
+      </div>
+      <div class="visual-col">
+        <div class="visual-card purple">
+          <div class="visual-img"><div class="label">Day 1 — AI content creation, social media planning, website cloning &amp; lead capture dashboard</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="day-cta">
+      <strong>READY TO GENERATE LEADS WITH AI?</strong>
+      <a class="btn" href="https://rzp.io/rzp/aZ4MXUs" target="_blank" rel="noopener">JOIN THE MASTERCLASS – ₹99 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DAY 2 ============ -->
+<section class="day2">
+  <div class="glow"></div>
+  <div class="container" style="position: relative;">
+    <div class="day-head">
+      <div class="day-title">
+        <span class="day-num" style="color: var(--cyan);">DAY 02</span>
+        <span class="pill cyan">Automation &amp; Conversion</span>
+      </div>
+      <h2>SALES ON AUTOPILOT &amp;<br>HAPPY REPEAT CUSTOMERS</h2>
+      <p class="sub">What If You Lost EVERYTHING... What AI-Powered Offer Would You Create NOW?</p>
+      <p class="desc">Learn how to build automated sales systems, convert leads into customers, and create a business that can grow through smart AI-powered strategies.</p>
+    </div>
+    <div class="day-layout">
+      <div class="modules">
+        <div class="module"><span class="num" style="color: var(--orange);">01</span><div><h3>High-Ticket VSL &amp; Webinar Funnels</h3><p>Learn how Video Sales Letters and free webinar funnels can help convert interested leads into customers.</p></div></div>
+        <div class="module"><span class="num" style="color: var(--orange);">02</span><div><h3>Launch Your Own Challenge Funnel</h3><p>Discover how to create engaging challenges that attract prospects and build customer interest.</p></div></div>
+        <div class="module"><span class="num" style="color: var(--orange);">03</span><div><h3>Build a Thriving Community</h3><p>Learn how to create a community, build trust, and establish authority in your industry.</p></div></div>
+        <div class="module"><span class="num" style="color: var(--orange);">04</span><div><h3>Master KRA &amp; KPI Tools</h3><p>Understand how to measure performance, track business goals, and optimize business growth.</p></div></div>
+        <div class="module"><span class="num" style="color: var(--orange);">05</span><div><h3>Unlock Platinum Upgrades</h3><p>Explore advanced opportunities and upgrades available through CashmyAI and Funnelsdone.</p></div></div>
+        <div class="module"><span class="num" style="color: var(--orange);">06</span><div><h3>Done-for-You Business Services</h3><p>Discover how done-for-you solutions can simplify operations and help you scale more efficiently.</p></div></div>
+      </div>
+      <div class="visual-col">
+        <div class="visual-card cyan">
+          <div class="visual-img"><div class="label">Day 2 — Sales automation dashboard: VSL, webinar, challenge funnels &amp; community analytics</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="day-cta">
+      <strong>LET'S AUTOMATE YOUR SALES!</strong>
+      <a class="btn" href="https://rzp.io/rzp/aZ4MXUs" target="_blank" rel="noopener">RESERVE MY SEAT – ₹99 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing">
+  <div class="glow"></div>
+  <div class="container price-wrap">
+    <div class="price-head">
+      <span class="pill">Limited Introductory Offer</span>
+      <h2>Two Days. Powerful AI Skills.<br>Unlimited Possibilities.</h2>
+    </div>
+    <div class="price-card">
+      <div class="ph">
+        <div class="tag">Your 2-Day AI Business Masterclass</div>
+        <div class="amt">₹99</div>
+        <div class="muted">One registration. Two days of practical AI business training.</div>
+      </div>
+      <ul class="price-list">
+        <li>Day 1: Create &amp; Capture Leads.</li>
+        <li>Day 2: Sales on Autopilot.</li>
+        <li>Practical AI tool demonstrations.</li>
+        <li>AI marketing and automation strategies.</li>
+        <li>Sales funnel learning.</li>
+      </ul>
+      <a class="btn" href="https://rzp.io/rzp/aZ4MXUs" target="_blank" rel="noopener">YES! I WANT TO JOIN FOR ₹99 <span aria-hidden="true">→</span></a>
+      <p class="small">Take the first step towards building a smarter, AI-powered business.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REGISTRATION FORM ============ -->
+<section class="register" id="register">
+  <div class="container">
+    <div class="section-head">
+      <h2>Your AI Business Journey Starts Here!</h2>
+      <p>Register now and reserve your seat for this exclusive 2-day AI Business Growth Masterclass.</p>
+    </div>
+    <div class="form-card">
+      <form id="leadForm" novalidate>
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">WhatsApp Number</label>
+          <div class="input-wrap">
+            <span class="ico" aria-hidden="true">💬</span>
+            <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <div class="input-wrap">
+            <span class="ico" aria-hidden="true">✉</span>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+        </div>
+        <button class="btn" type="submit" id="submitBtn">RESERVE MY SEAT</button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+        <div class="form-note">🔒 Your information is safe with us. We'll only contact you regarding your masterclass registration.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section style="background: var(--bg);">
+  <div class="container">
+    <div class="section-head">
+      <h2>Real Experiences. Bigger Business Goals.</h2>
+      <p>Hear from learners and entrepreneurs about their AI learning and business growth journey.</p>
+    </div>
+    <div class="reviews">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"[Placeholder Testimonial 01: Replace with a verified learner quote describing how AI content workflows and lead capture systems helped their business.]"</p>
+        <div class="author"><div class="avatar"></div><div><div class="name">[Student Name Placeholder]</div><div class="role">[Entrepreneur / Profession]</div></div></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"[Placeholder Testimonial 02: Replace with a verified marketer or freelancer review highlighting automated follow-ups and funnel clarity.]"</p>
+        <div class="author"><div class="avatar"></div><div><div class="name">[Student Name Placeholder]</div><div class="role">[Digital Marketer / Profession]</div></div></div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"[Placeholder Testimonial 03: Replace with a verified business owner quote on building sales automation and community engagement.]"</p>
+        <div class="author"><div class="avatar"></div><div><div class="name">[Student Name Placeholder]</div><div class="role">[Business Owner / Profession]</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section style="background: var(--bg-alt);">
+  <div class="container">
+    <div class="section-head"><h2>Got Questions? We've Got Answers.</h2></div>
+    <div class="faq">
+      <details><summary>Is this masterclass suitable for beginners?<span class="chev">▾</span></summary><div class="answer">Yes! The training introduces AI-powered marketing and business systems in a practical and easy-to-understand way.</div></details>
+      <details><summary>Do I need coding knowledge?<span class="chev">▾</span></summary><div class="answer">No coding knowledge is required. The sessions focus on practical business strategies and tools.</div></details>
+      <details><summary>What is CashmyAI?<span class="chev">▾</span></summary><div class="answer">CashmyAI is one of the AI tools covered in the masterclass for content creation and business automation.</div></details>
+      <details><summary>Will I learn how to generate leads?<span class="chev">▾</span></summary><div class="answer">Yes. Day 1 is dedicated to attracting the right audience and capturing leads with AI.</div></details>
+      <details><summary>Will I learn sales automation?<span class="chev">▾</span></summary><div class="answer">Yes. Day 2 covers sales funnels, automated follow-ups and building systems that sell on autopilot.</div></details>
+      <details><summary>How long is the training?<span class="chev">▾</span></summary><div class="answer">The masterclass runs for 2 days of practical, live training.</div></details>
+      <details><summary>How much does it cost?<span class="chev">▾</span></summary><div class="answer">The introductory price is ₹99 for the complete 2-day masterclass.</div></details>
+      <details><summary>Will I get access to additional services?<span class="chev">▾</span></summary><div class="answer">You'll learn about advanced opportunities and upgrades available through CashmyAI and Funnelsdone during the program.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final">
+  <div class="glow a"></div>
+  <div class="glow b"></div>
+  <div class="container">
+    <div class="final-grid">
+      <div class="final-left">
+        <h2>The AI Revolution Is Already Here. Don't Get Left Behind!</h2>
+        <p class="desc">You can keep doing everything manually, or discover smarter ways to create, market, sell, and grow using AI.</p>
+        <p class="lead">Two Days Can Change How You Think About Business.</p>
+        <div class="price-strip">
+          <span class="k">2-Day AI Business Masterclass</span>
+          <span class="sep">|</span>
+          <span class="v">₹99</span>
+        </div>
+        <a class="btn" href="https://rzp.io/rzp/aZ4MXUs" target="_blank" rel="noopener">BOOK YOUR SEAT NOW! <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="final-right">
+        <div class="visual-card purple">
+          <div class="visual-img"><div class="label">Futuristic 3D AI business growth engine</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© CashmyAI · 2-Day Live AI Business Masterclass</footer>
+
+<script>
+  // Google Apps Script Web App URL
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx8e6eVpPk17E2lTw5oNVy0E7U8y3c4gBpbfA3u2EaXYW1l8UZ79I3NOcuqCY6PfeoM/exec";
+
+  const form = document.getElementById("leadForm");
+  const btn = document.getElementById("submitBtn");
+  const statusEl = document.getElementById("status");
+
+  function setStatus(msg, type) {
+    statusEl.textContent = msg;
+    statusEl.className = "status " + (type || "");
+  }
+  function showSuccess() {
+    setStatus("✅ Thank you! Your seat is reserved. We'll contact you on WhatsApp shortly.", "ok");
+    form.reset();
+    btn.disabled = false;
+    btn.textContent = "RESERVE MY SEAT";
+  }
+  function showError() {
+    setStatus("Something went wrong. Please check your connection and try again.", "err");
+    btn.disabled = false;
+    btn.textContent = "RESERVE MY SEAT";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    if (!name || !phone || !email) {
+      setStatus("Please fill in your name, WhatsApp number and email.", "err");
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "SUBMITTING...";
+    setStatus("", "");
+
+    const url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+    fetch(url, { method: "GET", mode: "no-cors" })
+      .then(() => showSuccess())
+      .catch(() => showError());
+  });
+</script>
+
+</body>
+</html>
